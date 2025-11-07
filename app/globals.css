@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --lavender-50: #f5e9ff;
+  --lavender-100: #ede1ff;
+  --lavender-400: #b38cff;
+  --purple-600: #6b21a8;
+  --purple-700: #581c87;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-lavender-50: var(--lavender-50);
+  --color-lavender-100: var(--lavender-100);
+  --color-lavender-400: var(--lavender-400);
+  --color-purple-600: var(--purple-600);
+  --color-purple-700: var(--purple-700);
+  --font-sans: var(--font-sans);
+  /* Use class strategy for dark mode so `dark:` utilities respond to .dark on html */
+  --dark: class;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+/* Allow class-based theme override regardless of OS setting */
+html.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Ubuntu, Cantarell, Helvetica Neue, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+.glass {
+  backdrop-filter: saturate(140%) blur(12px);
+  background: rgba(255,255,255,0.6);
+}
+.dark .glass {
+  background: rgba(15, 10, 26, 0.5);
+}
